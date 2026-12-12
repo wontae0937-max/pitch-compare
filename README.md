@@ -11,7 +11,7 @@
 
 - 코드와 보고서는 모두 [`pitch-compare/`](pitch-compare/) 폴더 안에 있다.
 - 보고서: [pitch-compare/report/REPORT.md](pitch-compare/report/REPORT.md) (제출본: `pitch-compare/report/REPORT.pdf`)
-- 실험에 쓴 소리는 모두 코드로 만든다 (`src/signals.py`). 실제 음원은 쓰지 않는다.
+- 실험에 쓴 소리는 모두 코드로 만든다. (`src/signals.py`) 실제 음원은 쓰지 않는다.
 
 ## 준비물
 
