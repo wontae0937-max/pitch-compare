@@ -79,7 +79,7 @@ for ax, kind in zip(axes, ["sine", "harmonic", "weak"]):
 axes[0].set_ylabel("정답률 (%, ±50센트 안)")
 save(fig, "fig1_accuracy_by_kind.png")
 
-# 그림 2: 오류 종류 (2048 샘플, 잡음 없음) - 쌓은 막대
+# 그림 2: 오류 종류 (2048 샘플, 잡음 없음) - 누적 막대 그래프
 fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharey=True)
 parts = [("정답률(%)", "#7FB77E", "맞힘"), ("위로 배수 오류(%)", "#E36F5A", "위로 배수(2·3·4배)"),
          ("아래로 배수 오류(%)", "#6A6FC9", "아래로 배수(1/2·1/3·1/4)"), ("기타 오류(%)", "#B8BEC6", "기타")]

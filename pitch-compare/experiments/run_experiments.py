@@ -1,7 +1,7 @@
 """모든 실험을 실행하고 결과를 results/ 폴더에 CSV로 저장한다.
 
 실행:  python experiments/run_experiments.py
-난수 시드를 고정했으므로 다시 실행해도 같은 숫자가 나온다 (시간 측정값만 컴퓨터마다 다르다).
+난수 시드를 고정했으므로 다시 실행해도 같은 숫자가 나온다. (시간 측정값만 컴퓨터마다 다르다)
 """
 import csv
 import os
@@ -62,7 +62,7 @@ def accuracy_experiments():
 
 
 def yin_threshold_experiment():
-    """YIN의 문턱값을 바꿔 가며 잡음 속 정답률을 본다 (배음 소리, 2048 샘플)."""
+    """YIN의 문턱값을 바꿔 가며 잡음 속 정답률을 본다. (배음 소리, 2048 샘플)"""
     rows = []
     for i, snr in enumerate([None, 10, 5, 0]):
         rng = np.random.default_rng(500 + i)

@@ -10,7 +10,7 @@
 | **주파수 쪽** (성분을 쪼갠다) | FFT 최고점 | HPS |
 
 - 보고서: [report/REPORT.md](report/REPORT.md) (제출본: `report/REPORT.pdf`)
-- 실험에 쓴 소리는 모두 코드로 만든다 (`src/signals.py`). 실제 음원은 쓰지 않는다.
+- 실험에 쓴 소리는 모두 코드로 만든다. (`src/signals.py`) 실제 음원은 쓰지 않는다.
 
 ## 준비물
 

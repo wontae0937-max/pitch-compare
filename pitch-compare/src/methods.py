@@ -12,10 +12,10 @@ FMIN, FMAX = 60.0, 1200.0  # 찾을 주파수 범위 (Hz)
 def autocorr(x, fs, fmin=FMIN, fmax=FMAX, max_lag=None):
     """방법 ① 자기상관.
 
-    r(τ) = Σ x[i]·x[i+τ] 를 τ마다 직접 계산한다(정수 τ).
+    r(τ) = Σ x[i]·x[i+τ] 를 τ마다 직접 계산한다. (정수 τ)
     τ=0 근처의 큰 봉우리를 피하려고 r(τ)가 처음 0 아래로 내려간 뒤부터 보고,
     그 범위에서 r(τ)가 가장 큰 τ를 주기로 본다.  주파수 = fs / τ
-    max_lag를 주면 그 τ까지만 계산한다(속도 실험용).
+    max_lag를 주면 그 τ까지만 계산한다. (속도 실험용)
     """
     x = x - np.mean(x)
     n = len(x)
@@ -31,7 +31,7 @@ def autocorr(x, fs, fmin=FMIN, fmax=FMAX, max_lag=None):
 
 
 def yin(x, fs, fmin=FMIN, fmax=FMAX, threshold=0.1, max_lag=None):
-    """방법 ② YIN (de Cheveigné & Kawahara, 2002).
+    """방법 ② YIN (de Cheveigné & Kawahara, 2002)
 
     1) 차이 함수 d(τ) = Σ (x[i] − x[i+τ])²            (창 길이 W = n − τmax 로 고정)
     2) 누적 평균 정규화 d'(τ) = d(τ) / ((1/τ) Σ_{j≤τ} d(j)),  d'(0) = 1
@@ -91,7 +91,7 @@ def fft_peak(x, fs, fmin=FMIN, fmax=FMAX):
 
 
 def hps(x, fs, fmin=FMIN, fmax=FMAX, harmonics=4):
-    """방법 ④ HPS (Harmonic Product Spectrum).
+    """방법 ④ HPS (Harmonic Product Spectrum)
 
     스펙트럼 S(k)를 1/2, 1/3, 1/4로 줄인 사본 S(2k), S(3k), S(4k)를 원래 것과 곱한다.
     배음이 모두 겹치는 기본음 자리만 크게 남으므로 그 칸 k를 고른다.  주파수 = k · fs / n
@@ -99,7 +99,7 @@ def hps(x, fs, fmin=FMIN, fmax=FMAX, harmonics=4):
     n = len(x)
     s = _spectrum(x)
     k_lo, k_hi = int(np.ceil(fmin * n / fs)), int(fmax * n / fs)
-    p = np.log(s[: k_hi + 1] + 1e-12)        # 곱 대신 로그의 합(같은 뜻, 넘침 방지)
+    p = np.log(s[: k_hi + 1] + 1e-12)        # 곱 대신 로그를 더한다 (결과는 같고, 값이 넘치지 않는다)
     for h in range(2, harmonics + 1):
         idx = np.arange(k_hi + 1) * h
         valid = idx < len(s)
