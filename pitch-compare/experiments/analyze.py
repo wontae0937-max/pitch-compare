@@ -180,6 +180,35 @@ ax.set_ylim(0, 105)
 ax.legend(frameon=False, fontsize=9, loc="lower left")
 save(fig, "fig7_yin_threshold.png")
 
+# 그림 8: 기타 줄 소리 (2048 샘플, 튕긴 뒤 0 · 0.1 · 0.5초를 모두 합침)
+gt = pd.read_csv(os.path.join(RES, "guitar.csv"))
+gt["correct"] = gt.cents_error.abs() < 50
+s_gt = (100 * gt.groupby(["excite", "n", "start_s", "method"]).correct.mean()).round(1).unstack()[ORDER]
+s_gt.to_csv(os.path.join(RES, "summary_guitar.csv"), encoding="utf-8-sig")
+strings = ["E2", "A2", "D3", "G3", "B3", "E4"]
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.7), sharey=True)
+for ax, ex, title in zip(axes, ["shape", "noise"], ["줄을 당긴 모양으로 시작", "잡음으로 시작 (원래 카플러스-스트롱)"]):
+    sub = gt[(gt.excite == ex) & (gt.n == 2048)]
+    acc = (100 * sub.groupby(["method", "string"]).correct.mean()).unstack()[strings]
+    w = 0.2
+    for i, m in enumerate(ORDER):
+        ax.bar(np.arange(6) + (i - 1.5) * w, acc.loc[m].values, width=w, color=COLOR[m], label=m,
+               edgecolor="white", linewidth=1)
+    ax.set_xticks(range(6), [f"{s_}\n{int(round(f))}Hz" for s_, f in
+                             zip(strings, [82.4, 110, 146.8, 196, 246.9, 329.6])], fontsize=9)
+    ax.set_title(title, fontsize=11, color="#15202B")
+    ax.set_xlabel("기타 줄")
+    ax.set_ylim(0, 105)
+    ax.grid(axis="x", visible=False)
+axes[0].set_ylabel("정답률 (%)")
+h, l = axes[0].get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=4, frameon=False, fontsize=9)
+fig.tight_layout(rect=(0, 0.07, 1, 1))
+fig.savefig(os.path.join(FIG, "fig8_guitar.png"), facecolor="white")
+plt.close(fig)
+
+
+print(s_gt.to_string())
 print(s_th.to_string())
 print(s_len.to_string())
 print(s_noise.to_string())

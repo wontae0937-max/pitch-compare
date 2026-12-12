@@ -12,7 +12,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from signals import FS, make_tone, add_noise          # noqa: E402
+from signals import FS, make_tone, make_pluck, add_noise   # noqa: E402
 from methods import METHODS, autocorr, yin            # noqa: E402
 
 OUT = os.path.join(ROOT, "results")
@@ -80,6 +80,32 @@ def yin_threshold_experiment():
     print("  -> results/yin_threshold.csv")
 
 
+GUITAR = {"E2": 82.41, "A2": 110.00, "D3": 146.83, "G3": 196.00, "B3": 246.94, "E4": 329.63}
+
+
+def guitar_experiment():
+    """기타 여섯 줄을 튕긴 소리(카플러스-스트롱)로 네 방법을 다시 잰다. 잡음 없음."""
+    rows = []
+    seed = 700
+    for excite in ["shape", "noise"]:
+        for n in [2048, 4096]:
+            for start in [0.0, 0.1, 0.5]:
+                seed += 1
+                rng = np.random.default_rng(seed)
+                for string, f in GUITAR.items():
+                    for _ in range(REPEATS):
+                        x, f_true = make_pluck(f, n, start, excite, rng=rng)
+                        for name, fn in METHODS.items():
+                            est = fn(x, FS)
+                            rows.append([excite, n, start, string, round(f_true, 3), name, round(est, 3),
+                                         round(cents(est, f_true), 2)])
+    with open(os.path.join(OUT, "guitar.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["excite", "n", "start_s", "string", "f0", "method", "estimate", "cents_error"])
+        w.writerows(rows)
+    print(f"  -> results/guitar.csv ({len(rows)}줄)")
+
+
 def time_one(fn, x, runs):
     ts = []
     for _ in range(runs):
@@ -112,9 +138,15 @@ def timing_experiments():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["guitar"]:          # 기타 실험만 따로 돌릴 때: python experiments/run_experiments.py guitar
+        print("기타 줄 소리 실험")
+        guitar_experiment()
+        sys.exit(0)
     print("정확도 실험")
     accuracy_experiments()
     print("YIN 문턱값 실험")
     yin_threshold_experiment()
+    print("기타 줄 소리 실험")
+    guitar_experiment()
     print("속도 실험")
     timing_experiments()

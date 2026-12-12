@@ -60,8 +60,10 @@ python tools/make_pdf.py
 | 2. 잡음 | SNR 없음 · 20 · 10 · 5 · 0 · −5 dB | 배음 소리, 2048 샘플 |
 | 3. YIN 문턱값 | 0.1 · 0.2 · 0.3 · 0.5 × SNR 없음 · 10 · 5 · 0 dB | 배음 소리, 2048 샘플 |
 | 4. 처리 시간 | 조각 길이 512 ~ 16384 샘플 | 배음 소리 220 Hz |
+| 5. 기타 줄 소리 | 처음 모양(당긴 모양 / 잡음) × 2048 / 4096 샘플 × 튕긴 뒤 0 · 0.1 · 0.5초 | 기타 여섯 줄 E2~E4 |
 
-조건마다 정답 주파수 20개(80~1000 Hz, 로그 간격) × 30번 반복 = 600번 잰다. 샘플링 주파수는
+실험 1~3은 조건마다 정답 주파수 20개(80~1000 Hz, 로그 간격) × 30번 반복 = 600번 잰다. 실험 5는
+카플러스-스트롱 방식으로 기타 줄을 튕긴 소리를 코드로 만들어, 조건마다 여섯 줄 × 30번 = 180번 잰다. 샘플링 주파수는
 44.1 kHz, 찾는 범위는 네 방법 모두 60~1200 Hz다.
 
 ## 저장소 구조
@@ -69,14 +71,14 @@ python tools/make_pdf.py
 ```plaintext
 pitch-compare/
 ├── src/
-│   ├── signals.py            # 실험용 소리 만들기 (사인파 · 배음 · 기본음이 약한 소리, 잡음)
+│   ├── signals.py            # 실험용 소리 만들기 (사인파 · 배음 · 기본음이 약한 소리 · 기타 줄, 잡음)
 │   └── methods.py            # 네 방법: autocorr · yin · fft_peak · hps
 ├── experiments/
-│   ├── run_experiments.py    # 실험 1~4를 돌려 results/ 에 CSV로 저장
+│   ├── run_experiments.py    # 실험 1~5를 돌려 results/ 에 CSV로 저장
 │   └── analyze.py            # 요약표(results/summary_*.csv)와 그래프(report/figures/)
 ├── tests/
 │   └── test_methods.py       # 간단한 검사 (프레임워크 없이 직접 씀)
-├── results/                  # 측정값 원본 (trials.csv · yin_threshold.csv · timing.csv)과 요약표
+├── results/                  # 측정값 원본 (trials · yin_threshold · guitar · timing .csv)과 요약표
 ├── report/
 │   ├── REPORT.md · REPORT.pdf  # 보고서 (PDF가 제출본)
 │   └── figures/*.png         # 그래프 (analyze.py가 만든다)
